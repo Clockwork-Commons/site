@@ -240,10 +240,10 @@ h2.title em { font-weight: 450; }
 /* ---------- the shelf ---------- */
 .shelf-wrap { grid-column: text / -1; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
 .shelf {
-  --h: 1;
+  --ppi: 66px;   /* one inch of a book on the shelf: every spine is drawn to this scale */
   display: flex;
   align-items: flex-end;
-  gap: 7px;
+  gap: 6px;
   padding: 1.75rem 1.5rem 0;
   border-bottom: 12px solid var(--ink);
   overflow-x: auto;
@@ -256,9 +256,9 @@ h2.title em { font-weight: 450; }
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  width: var(--w, 64px);
-  height: calc(var(--sh, 280px) * var(--h));
-  padding: 1.1rem 0 0.85rem;
+  width: calc(var(--wi, 0.6) * var(--ppi));
+  height: calc(var(--hi, 8.5) * var(--ppi));
+  padding: 1rem 0 0.7rem;
   color: var(--on-ink);
   text-decoration: none;
   background-color: var(--cloth, var(--ink));
@@ -270,13 +270,13 @@ h2.title em { font-weight: 450; }
 .spine::before, .spine::after {
   content: "";
   position: absolute;
-  left: 7px;
-  right: 7px;
-  height: 5px;
+  left: 4px;
+  right: 4px;
+  height: 4px;
   border-block: 1px solid var(--gilt, rgba(217, 164, 65, 0.75));
 }
 .spine::before { top: 0.45rem; }
-.spine::after { bottom: 2.95rem; }
+.spine::after { bottom: 2.4rem; }
 .spine:hover, .spine:focus-visible { transform: translateY(-12px); color: var(--on-ink); }
 .spine:focus-visible { outline-offset: 4px; }
 .spine-title {
@@ -288,13 +288,24 @@ h2.title em { font-weight: 450; }
   color: var(--letter, var(--on-ink));
   margin-top: 0.35rem;
 }
-.spine img { width: 30px; height: auto; display: block; }
-.spine-butthead { --cloth: var(--cloth-green); --w: 76px; --sh: 348px; --letter: var(--brass-light); }
-.spine-quilts { --cloth: var(--cloth-madder); --w: 68px; --sh: 306px; }
-.spine-fade { --cloth: var(--cloth-slate); --w: 60px; --sh: 324px; }
-.spine-oldtech { --cloth: var(--cloth-teal); --w: 64px; --sh: 270px; }
+.spine img { display: block; }
+.spine:not(.spine-real) img { width: 22px; height: auto; }
+/* a real spine: cut from the book's cover file at the folds, shown at its true proportions */
+.spine-real { padding: 0; background: none; }
+.spine-real img { width: 100%; height: 100%; }
+.spine-real::before { display: none; }
+.spine-real::after {
+  inset: 0;
+  height: auto;
+  border: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 16%, transparent 78%, rgba(0, 0, 0, 0.26));
+  pointer-events: none;
+}
+/* drawn stand-ins, for books with no cover yet */
+.spine-quilts { --cloth: var(--cloth-madder); --wi: 0.62; --hi: 8; }
+.spine-fade { --cloth: var(--cloth-slate); --wi: 0.62; --hi: 8.5; }
 .spine-next {
-  --w: 62px; --sh: 290px;
+  --wi: 0.62; --hi: 8.5;
   background: transparent;
   border: 1.5px dashed var(--brass);
   border-bottom: 0;
@@ -508,7 +519,8 @@ h2.title em { font-weight: 450; }
   .topics { grid-template-columns: minmax(0, 1fr); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding-inline: 0.5rem; }
   .device img { width: min(100%, 17.5rem); padding: 1.75rem; }
-  .shelf { --h: 0.85; padding-inline: 0.75rem; }
+  .shelf { --ppi: 46px; gap: 5px; padding-inline: 0.75rem; }
+  .spine:not(.spine-real) img { width: 18px; }
   .spine-title { font-size: 0.875rem; letter-spacing: 0.07em; }
   .colophon .inner { grid-template-columns: minmax(0, 1fr); }
   .colophon .seal { width: 200px; padding: 16px; }
@@ -520,11 +532,7 @@ h2.title em { font-weight: 450; }
   .kicker { font-size: 1rem; text-wrap: balance; }
   .btn { font-size: 1.0625rem; }
   .fillets { inset-inline: 8px; }
-  .spine-butthead { --w: 62px; }
-  .spine-quilts { --w: 56px; }
-  .spine-fade { --w: 50px; }
-  .spine-oldtech { --w: 52px; }
-  .spine-next { --w: 50px; }
+  .shelf { --ppi: 39px; gap: 4px; padding-inline: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
