@@ -192,6 +192,9 @@ a:hover { color: var(--brass-ink); }
   line-height: 1.35;
   color: var(--brass-ink);
 }
+/* a section's label: the gear over the label, with a brass bar at its left (the publisher, December 21, 2026) */
+.side { align-self: start; border-left: 2px solid var(--brass); padding-left: 0.75rem; }
+.side::before { content: ""; display: block; width: 22px; height: 22px; margin-bottom: 0.45rem; background: url(brand/glyph-color.svg) no-repeat left center / contain; }
 .text { grid-column: text; }
 .text-wide { grid-column: text / -1; }
 .outer { grid-column: outer; }
