@@ -1,5 +1,22 @@
 (function () {
   "use strict";
+  // The phone menu: the masthead's links fold behind a Menu button on a narrow screen.
+  var menuBtn = document.querySelector(".masthead .menu-btn");
+  if (menuBtn) {
+    var menuNav = menuBtn.parentElement;
+    var setMenu = function (open) {
+      menuNav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+    document.documentElement.classList.add("has-menu");
+    menuBtn.hidden = false;
+    menuBtn.addEventListener("click", function () { setMenu(!menuNav.classList.contains("open")); });
+    menuNav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("click", function (e) { if (!menuNav.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menuNav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+    });
+  }
   // Copy buttons: copy the text of the element named in data-copy-from.
   document.querySelectorAll("[data-copy-from]").forEach(function (btn) {
     btn.addEventListener("click", function () {

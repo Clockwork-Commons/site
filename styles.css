@@ -122,6 +122,17 @@ a:hover { color: var(--brass-ink); }
   border-bottom: 1.5px solid transparent;
 }
 .nav a:hover { color: var(--brass-light); }
+.menu-btn { display: none; }
+@media (max-width: 480px) {
+  .has-menu .menu-btn {
+    display: inline-flex; align-items: center; gap: 0.55rem; flex: none;
+    padding: 0.45rem 0.8rem; background: none; color: var(--on-ink); cursor: pointer;
+    border: 1.5px solid var(--on-ink-2); font: inherit; font-size: 1rem; font-weight: 560;
+    font-variant-caps: all-small-caps; letter-spacing: 0.1em;
+  }
+  .menu-btn:hover, .nav.open .menu-btn { color: var(--brass-light); border-color: var(--brass-light); }
+  .menu-icon { display: block; width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
+}
 .nav a[aria-current="page"] { border-bottom-color: var(--brass-light); }
 
 /* hero: the front board, with gilt fillets and the device blocked in brass */
@@ -480,10 +491,26 @@ h2.title em { font-weight: 450; }
   .colophon .nav ul { flex-direction: row; flex-wrap: wrap; gap: 0.2rem 1.4rem; }
 }
 @media (max-width: 480px) {
+  .masthead .bar { padding-block: 0.7rem; }
   .masthead .nav ul { gap: 0.1rem 1.4rem; }
   .nav a { font-size: 1.0625rem; }
-  .kicker { font-size: 1rem; text-wrap: balance; }
-  .btn { font-size: 1.0625rem; }
+  /* the opening, sized for a phone so the words, the buttons and the seal fit the first screen */
+  .hero .frame { padding-block: 1.5rem 1.75rem; }
+  .kicker { font-size: 0.875rem; margin-bottom: 0.6rem; text-wrap: balance; }
+  .hero h1 { font-size: 2.3rem; margin-bottom: 0.8rem; }
+  .hero .lede { font-size: 1.125rem; line-height: 1.42; margin-bottom: 1.25rem; }
+  .device img { width: min(100%, 12rem); padding: 1.1rem; }
+  .btn { font-size: 0.95rem; }
+  /* the phone menu (script.js adds has-menu; without it the links show as before) */
+  .masthead { position: relative; }
+  .has-menu .masthead .bar { flex-wrap: nowrap; align-items: center; }
+  .has-menu .masthead .nav ul { display: none; }
+  .has-menu .masthead .nav.open ul {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 0;
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 5;
+    padding: 0.4rem 1.25rem 1rem; background: var(--ink); border-bottom: 1px solid var(--brass);
+  }
+  .has-menu .masthead .nav.open a { font-size: 1.125rem; padding-block: 0.55rem; }
   .fillets { inset-inline: 8px; }
   .stack { --ppi: 38px; }
   .book-drawn, .book-next { font-size: 0.85rem; }
