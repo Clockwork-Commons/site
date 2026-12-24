@@ -162,7 +162,8 @@ a:hover { color: var(--brass-ink); }
   font-weight: 500;
   margin-bottom: 1.6rem;
 }
-.hero h1 em { color: var(--brass-light); font-weight: 450; }
+.hero h1 em { color: var(--brass-light); font-weight: 450; display: block; }
+.hero h1 .nw { white-space: nowrap; }
 .hero .lede { max-width: 33rem; color: var(--on-ink); font-size: var(--t-lede); line-height: 1.45; margin-bottom: 2rem; }
 
 /* buttons */
