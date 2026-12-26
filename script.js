@@ -17,6 +17,14 @@
       if (e.key === "Escape" && menuNav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
     });
   }
+  // A faded cover shows its color and "In development" on hover. With no mouse, a tap does it, and a second tap puts it back.
+  if (window.matchMedia("(hover: none)").matches) {
+    document.addEventListener("click", function (e) {
+      var tapped = e.target.closest(".covers .faded");
+      document.querySelectorAll(".covers .faded.is-open").forEach(function (li) { if (li !== tapped) li.classList.remove("is-open"); });
+      if (tapped && !e.target.closest("a")) tapped.classList.toggle("is-open");
+    });
+  }
   // Copy buttons: copy the text of the element named in data-copy-from.
   document.querySelectorAll("[data-copy-from]").forEach(function (btn) {
     btn.addEventListener("click", function () {

@@ -277,8 +277,22 @@ h2.title em { font-weight: 450; }
   font-size: 1rem;
 }
 .book-drawn img { width: calc(var(--thick) * var(--ppi) * 0.55); height: auto; margin-left: auto; transform: rotate(-90deg); }
-.book-planned { opacity: 0.42; filter: saturate(0.55); }
-.book-planned:hover, .book-planned:focus-visible { opacity: 1; filter: none; }
+.book-faded img { opacity: 0.45; filter: saturate(0.7); }   /* a series with every title still in development */
+.book-faded:focus-visible img { opacity: 1; filter: none; }
+@media (hover: hover) { .book-faded:hover img { opacity: 1; filter: none; } }
+/* the mark on a faded spine or cover: a small paper stamp, on hover, on focus, or on a tap (script.js) */
+.book-soon, .covers-soon {
+  position: absolute; z-index: 1; opacity: 0; pointer-events: none;
+  padding: 0.1rem 0.55rem 0.22rem; background: var(--paper); color: var(--brass-ink); border: 1.5px solid currentColor;
+  font-size: 0.95rem; line-height: 1.2; font-weight: 600; font-variant-caps: all-small-caps; letter-spacing: 0.08em;
+  transition: opacity 0.2s ease;
+}
+.book-faded { overflow: visible; }
+.book-soon { right: calc(100% + 0.8rem); top: 50%; transform: translateY(-50%); white-space: nowrap; }   /* in the empty space beside the stack */
+.covers-soon { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-6deg); width: max-content; max-width: 92%; font-size: min(0.95rem, 10.5cqw); line-height: 0.95; padding: 0.22rem 0.5rem 0.36rem; text-align: center; }   /* two lines on a small cover */
+.book-faded:focus-visible .book-soon, .covers .is-open .covers-soon { opacity: 1; }
+@media (hover: hover) { .book-faded:hover .book-soon, .covers .faded:hover .covers-soon { opacity: 1; } }
+@media (hover: none) { .book-soon { display: none; } }   /* a tap on a spine goes to its series, which says it there */
 .book-next { justify-content: center; border: 1.5px dashed var(--brass); color: var(--brass-ink); font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-size: 1rem; }
 .stack-note { margin: 0.8rem 0 0; color: var(--ink-2); font-style: italic; font-size: var(--t-small); }
 
@@ -306,10 +320,21 @@ h2.title em { font-weight: 450; }
 .stamp-next { border-style: dashed; color: var(--brass-ink); }
 .entry-body { grid-column: text; }
 .entry h3 { font-size: var(--t-h3); line-height: 1.1; }
-/* a series: one listing, with each of its titles inside */
-.series-title { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.series-title h4 { margin: 0; font-size: 1.5rem; line-height: 1.12; font-weight: 500; text-wrap: balance; }
-.series-title > p:not(.subtitle):not(.byline) { margin: 0.7rem 0 0; }
+/* a series: one listing, with every cover in a row. Titles in development are faded until they're past it */
+@media (min-width: 861px) { .entry-series .entry-body { grid-column: text / -1; } }
+.entry-series .entry-body > p { max-width: 38rem; text-wrap: pretty; }
+.covers { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--across), minmax(0, 1fr)); gap: 1.4rem 1rem; }
+.covers a { display: block; color: inherit; text-decoration: none; }
+.covers img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(30, 28, 26, 0.25), 0 8px 18px -6px rgba(30, 28, 26, 0.35); transition: opacity 0.2s ease, filter 0.2s ease, transform 0.2s ease; }
+.covers a:hover img { transform: translateY(-3px); }
+.covers .faded img { opacity: 0.45; filter: saturate(0.7); box-shadow: none; }
+.covers-pic { position: relative; display: block; container-type: inline-size; }
+.covers .is-open img { opacity: 1; filter: none; }
+@media (hover: hover) { .covers .faded:hover img { opacity: 1; filter: none; } }
+.covers-title { display: block; margin-top: 0.55rem; color: var(--ink-2); font-size: 1rem; line-height: 1.2; text-wrap: balance; }
+.covers a .covers-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 0.15em; }
+.covers li { scroll-margin-top: 1.5rem; }
+.series-more { margin-top: 1.4rem; }
 .entry-lead h3 { font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem); line-height: 1.02; }
 .subtitle { margin: 0.5rem 0 0; font-style: italic; font-size: var(--t-lede); line-height: 1.3; color: var(--ink); }
 .byline { margin: 0.75rem 0 1rem; color: var(--ink-2); font-size: var(--t-small); }
@@ -504,6 +529,7 @@ a.cover:hover { transform: translateY(-3px); }
   .hero .device { order: 2; }   /* on a narrow screen the words come first, the seal after them */
   .device img { width: min(100%, 17.5rem); padding: 1.75rem; }
   .stack { --ppi: 46px; }
+  .covers { grid-template-columns: repeat(min(var(--across), 5), minmax(0, 1fr)); }
   .colophon .inner { grid-template-columns: minmax(0, 1fr); }
   .colophon .seal { width: 200px; padding: 16px; }
   .colophon .nav ul { flex-direction: row; flex-wrap: wrap; gap: 0.2rem 1.4rem; }
@@ -531,6 +557,8 @@ a.cover:hover { transform: translateY(-3px); }
   .has-menu .masthead .nav.open a { font-size: 1.125rem; padding-block: 0.55rem; }
   .fillets { inset-inline: 8px; }
   .stack { --ppi: 38px; }
+  .covers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.8rem; }
+  .covers-title { font-size: 0.9rem; }
   .book-drawn, .book-next { font-size: 0.85rem; }
 }
 
@@ -548,6 +576,6 @@ a.cover:hover { transform: translateY(-3px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .book, a.cover { transition: none; }
+  .book, a.cover, .covers img, .book-soon, .covers-soon { transition: none; }
   .book:hover, .book:focus-visible { transform: none; }
 }
