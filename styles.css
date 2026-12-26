@@ -333,6 +333,7 @@ h2.title em { font-weight: 450; }
 @media (hover: hover) { .covers .faded:hover img { opacity: 1; filter: none; } }
 .covers-title { display: block; margin-top: 0.55rem; color: var(--ink-2); font-size: 1rem; line-height: 1.2; text-wrap: balance; }
 .covers a .covers-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 0.15em; }
+.covers .covers-buy { width: fit-content; margin-top: 0.5rem; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 0.15em; }
 .covers li { scroll-margin-top: 1.5rem; }
 .series-more { margin-top: 1.4rem; }
 .entry-lead h3 { font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem); line-height: 1.02; }
@@ -558,7 +559,8 @@ a.cover:hover { transform: translateY(-3px); }
   .fillets { inset-inline: 8px; }
   .stack { --ppi: 38px; }
   .covers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem 0.8rem; }
-  .covers-title { font-size: 0.9rem; }
+  .covers-title, .covers .covers-buy { font-size: 0.9rem; }
+  .covers-name { display: block; }   /* the title stays in one piece, under "More on" */
   .book-drawn, .book-next { font-size: 0.85rem; }
 }
 
