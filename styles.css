@@ -334,6 +334,7 @@ h2.title em { font-weight: 450; }
 .covers-title { display: block; margin-top: 0.55rem; color: var(--ink-2); font-size: 1rem; line-height: 1.2; text-wrap: balance; }
 .covers a .covers-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 0.15em; }
 .covers .covers-buy { width: fit-content; margin-top: 0.5rem; font-size: 1rem; font-weight: 700; line-height: 1.2; text-decoration: underline; text-decoration-color: var(--brass); text-underline-offset: 0.15em; }
+.covers-name.keep { white-space: nowrap; }   /* a short title is never split, at any width */
 .covers li { scroll-margin-top: 1.5rem; }
 .series-more { margin-top: 1.4rem; }
 .entry-lead h3 { font-size: clamp(2rem, 1.5rem + 1.8vw, 2.9rem); line-height: 1.02; }
