@@ -481,6 +481,20 @@ a.cover:hover { transform: translateY(-3px); }
 .topics dt { font-size: var(--t-h3); line-height: 1.15; font-weight: 500; }
 .topics dd { margin: 0.45rem 0 0; }
 
+/* ---------- a book's own page ---------- */
+.book-head .byline { margin: -0.5rem 0 1.1rem; font-size: var(--t-lede); font-style: italic; }
+.book-head .lede { margin-bottom: 1.5rem; }
+.labels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; margin-bottom: 1.4rem; }
+.labels .mono { color: var(--ink-2); text-transform: uppercase; }
+.soon { margin: 0; }
+.btn-rule { color: var(--ink); }
+.btn-rule:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.book-cover { grid-column: outer; align-self: start; line-height: 0; }
+.book-cover img { width: 100%; max-width: 23rem; box-shadow: 0 1px 2px rgba(30, 28, 26, 0.25), 0 14px 30px -10px rgba(30, 28, 26, 0.45); }
+.spreads { grid-column: text / -1; display: grid; gap: 1.5rem; margin-top: 1.6rem; }
+.spreads img { display: block; width: 100%; box-shadow: 0 1px 2px rgba(30, 28, 26, 0.25), 0 10px 24px -10px rgba(30, 28, 26, 0.4); }
+.chapter .row { scroll-margin-top: 1.5rem; }
+
 /* ---------- colophon (footer) ---------- */
 .colophon .inner {
   display: grid;
@@ -527,6 +541,8 @@ a.cover:hover { transform: translateY(-3px); }
   .bookplate, .credit, .device-plate { margin-top: 1.75rem; }
   .device-plate img { width: 13rem; padding: 1.25rem; }
   .topics { grid-template-columns: minmax(0, 1fr); }
+  .book-cover { margin-top: 1.75rem; }
+  .book-cover img { max-width: 20rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); padding-inline: 0.5rem; }
   .hero .device { order: 2; }   /* on a narrow screen the words come first, the seal after them */
   .device img { width: min(100%, 17.5rem); padding: 1.75rem; }
